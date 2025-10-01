@@ -1,0 +1,6 @@
+/* Sidebar responsive styles */
+@media (max-width: 768px) {
+  .mobileHeader {
+    display: flex !important;
+  }
+}
