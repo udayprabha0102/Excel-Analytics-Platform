@@ -1,8 +1,8 @@
 const express = require("express");
-const User = require("../models/User"); // your cleaned User schema
+const User = require("../models/User"); 
 const router = express.Router();
 
-// ✅ Get all users
+// Get all users
 router.get("/", async (req, res) => {
   try {
     const users = await User.find();
@@ -12,7 +12,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-// ✅ Update user by _id
+//  Update user by _id
 router.put("/:id", async (req, res) => {
   try {
     const { name, email, role } = req.body;
@@ -28,7 +28,7 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// ✅ Delete user by _id
+//  Delete user by _id
 router.delete("/:id", async (req, res) => {
   try {
     const deletedUser = await User.findByIdAndDelete(req.params.id);

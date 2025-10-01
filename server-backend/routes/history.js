@@ -4,7 +4,7 @@ const auth = require("../middleware/auth");
 
 const router = express.Router();
 
-// GET /api/history -> user sees their history; admin sees all
+
 router.get("/", auth, async (req, res) => {
   try {
     const user = req.user;
@@ -14,7 +14,7 @@ router.get("/", auth, async (req, res) => {
     if (user.role === "user") {
       histories = await History.find({ userId: user.id })
         .sort({ createdAt: -1 })
-        .populate("userId", "name"); // populate name
+        .populate("userId", "name"); 
     } else {
       histories = await History.find()
         .sort({ createdAt: -1 })

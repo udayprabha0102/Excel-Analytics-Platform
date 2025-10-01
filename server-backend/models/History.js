@@ -7,7 +7,7 @@ const HistorySchema = new mongoose.Schema(
     action: { type: String },
     fileName: { type: String },
     chartType: { type: String },
-    summary: { type: String }, // uploader name
+    summary: { type: String }, 
   },
   { timestamps: true }
 );

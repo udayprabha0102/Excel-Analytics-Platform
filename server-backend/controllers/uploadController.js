@@ -1,4 +1,3 @@
-// controllers/uploadController.js
 const XLSX = require('xlsx');
 const DataRow = require('../models/DataRow');
 
@@ -11,7 +10,7 @@ exports.uploadExcel = async (req, res) => {
 
     workbook.SheetNames.forEach(sheetName => {
       const worksheet = workbook.Sheets[sheetName];
-      const rows = XLSX.utils.sheet_to_json(worksheet, { defval: null }); // array of objects
+      const rows = XLSX.utils.sheet_to_json(worksheet, { defval: null }); 
       rows.forEach(row => {
         docs.push({
           data: row,

@@ -1,4 +1,3 @@
-// controllers/authController.js
 const User = require('../models/User');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
@@ -21,7 +20,7 @@ exports.register = async (req, res) => {
 
     res.json({ token, user: { id: user._id, name: user.name, email: user.email, role: user.role } });
   } catch (err) {
-    console.error("Signup Error:", err); // Detailed logging
+    console.error("Signup Error:", err); 
     res.status(500).json({ msg: err.message || 'Server error' });
   }
 };

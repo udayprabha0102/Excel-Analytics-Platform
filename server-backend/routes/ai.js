@@ -1,4 +1,3 @@
-// server-backend/routes/ai.js
 const express = require("express");
 const OpenAI = require("openai");
 const router = express.Router();
@@ -7,10 +6,9 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
-// Helper: compact the data before sending to the model
 function compactData(data) {
   if (Array.isArray(data)) {
-    // create small summary: total, role counts and a small sample
+    
     const total = data.length;
     const roleCounts = data.reduce((acc, u) => {
       const r = u.role || "unknown";
@@ -25,7 +23,7 @@ function compactData(data) {
     }));
     return { total, roleCounts, sample };
   }
-  // if it's an object already, return as-is
+  
   return data;
 }
 
@@ -54,8 +52,6 @@ router.post("/summarize", async (req, res) => {
       { role: "user", content: `Data: ${text}\n\nPlease summarize.` },
     ];
 
-    // NOTE: choose `chat.completions` or `responses` based on SDK version.
-    // This example uses chat completions which is available in the official SDK.
     const completion = await openai.chat.completions.create({
       model: "gpt-4o-mini",
       messages: prompt,
@@ -63,7 +59,6 @@ router.post("/summarize", async (req, res) => {
       temperature: 0.2,
     });
 
-    // Extract text (SDK returns choices[0].message.content for chat completions)
     const summary =
       completion?.choices?.[0]?.message?.content ??
       "No summary returned (empty response)";

@@ -2,17 +2,17 @@ const express = require("express");
 const User = require("../models/User");
 const router = express.Router();
 
-// ➤ Get all users
+// Get all users
 router.get("/", async (req, res) => {
   try {
-    const users = await User.find().select("-password"); // don’t send password
+    const users = await User.find().select("-password"); 
     res.json(users);
   } catch (err) {
     res.status(500).json({ msg: "Error fetching users" });
   }
 });
 
-// ➤ Register new user
+// Register new user
 router.post("/", async (req, res) => {
   try {
     const { name, email, password, role } = req.body;

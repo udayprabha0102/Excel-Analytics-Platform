@@ -27,7 +27,7 @@ router.post("/", authMiddleware, upload.single("file"), async (req, res) => {
       fileId: file._id,
       fileName: file.filename,
       chartType: req.body.chartType || "N/A",
-      summary: req.user.id, // store uploader ID
+      summary: req.user.id, 
       action: "upload",
     });
     await history.save();
@@ -45,7 +45,7 @@ router.get("/preview/:id", async (req, res) => {
     const file = await File.findById(req.params.id);
     if (!file) return res.status(404).json({ msg: "File not found" });
 
-    const filePath = path.resolve(file.path); // full path on server
+    const filePath = path.resolve(file.path); 
 
     if (!fs.existsSync(filePath)) {
       return res.status(404).json({ msg: "File missing on server" });
